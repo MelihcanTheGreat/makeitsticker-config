@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "configVersion": 1,
+  "configVersion": 2,
   "linkImportEnabled": true,
   "tweetHosts": ["x.com", "mobile.x.com", "twitter.com", "mobile.twitter.com", "fxtwitter.com", "vxtwitter.com"],
   "shortLinkHosts": ["t.co"],
-  "mediaHosts": ["video.twimg.com"],
+  "mediaHosts": ["video.twimg.com", "pbs.twimg.com"],
   "targetSize": 512,
   "maxDownloadBytes": 62914560,
   "variantSizePattern": "/(\\d{2,5})x(\\d{2,5})/",
@@ -29,7 +29,8 @@
         "variantBitrate": "bitrate"
       },
       "acceptedTypes": ["video", "animated_gif"],
-      "acceptedMimes": ["video/mp4"]
+      "acceptedMimes": ["video/mp4"],
+      "photo": { "types": ["photo"], "url": "media_url_https", "query": { "name": "small" } }
     },
     {
       "id": "fxtwitter",
@@ -50,7 +51,8 @@
         "variantBitrate": "bitrate"
       },
       "acceptedTypes": ["video", "gif"],
-      "acceptedMimes": ["video/mp4"]
+      "acceptedMimes": ["video/mp4"],
+      "photo": { "types": ["photo"], "url": "url", "query": { "name": "small" } }
     }
   ]
 }
