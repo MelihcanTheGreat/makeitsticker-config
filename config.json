@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "configVersion": 1,
+  "linkImportEnabled": true,
+  "tweetHosts": ["x.com", "mobile.x.com", "twitter.com", "mobile.twitter.com", "fxtwitter.com", "vxtwitter.com"],
+  "shortLinkHosts": ["t.co"],
+  "mediaHosts": ["video.twimg.com"],
+  "targetSize": 512,
+  "maxDownloadBytes": 62914560,
+  "variantSizePattern": "/(\\d{2,5})x(\\d{2,5})/",
+  "providers": [
+    {
+      "id": "syndication",
+      "enabled": true,
+      "url": "https://cdn.syndication.twimg.com/tweet-result",
+      "query": { "id": "{id}", "lang": "en", "token": "{token}" },
+      "headers": {},
+      "tokenStrategy": "react-tweet",
+      "unavailable": { "path": "__typename", "values": ["TweetTombstone"] },
+      "paths": {
+        "media": "mediaDetails",
+        "type": "type",
+        "width": "original_info.width",
+        "height": "original_info.height",
+        "thumbnail": "media_url_https",
+        "variants": "video_info.variants",
+        "variantUrl": "url",
+        "variantMime": "content_type",
+        "variantBitrate": "bitrate"
+      },
+      "acceptedTypes": ["video", "animated_gif"],
+      "acceptedMimes": ["video/mp4"]
+    },
+    {
+      "id": "fxtwitter",
+      "enabled": true,
+      "url": "https://api.fxtwitter.com/status/{id}",
+      "query": {},
+      "headers": {},
+      "tokenStrategy": "none",
+      "paths": {
+        "media": "tweet.media.all",
+        "type": "type",
+        "width": "width",
+        "height": "height",
+        "thumbnail": "thumbnail_url",
+        "variants": "variants",
+        "variantUrl": "url",
+        "variantMime": "content_type",
+        "variantBitrate": "bitrate"
+      },
+      "acceptedTypes": ["video", "gif"],
+      "acceptedMimes": ["video/mp4"]
+    }
+  ]
+}
